@@ -92,7 +92,7 @@ export default function BasketView() {
                     </Button>
                 </Paper>
             ) : (
-                <Paper variant="outlined" sx={{ p: 2, bgcolor: "grey.50" }}>
+                <Paper variant="outlined" sx={{ p: 2, bgcolor: "action.hover" }}>
                     <Typography variant="h6" component="p">
                         Total: {formatPrice(basketTotal(items))}
                     </Typography>

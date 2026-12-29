@@ -17,9 +17,9 @@ import LogoutIcon from "@mui/icons-material/Logout";
 import ShoppingBasketIcon from "@mui/icons-material/ShoppingBasket";
 import { useAuth } from "@/components/AuthProvider";
 import Link from "@/components/Link";
+import VisuallyHidden from "@/components/VisuallyHidden";
 import { loginHref } from "@/lib/links";
-
-const accountPages = ["/profile", "/login", "/register", "/history"];
+import { accountPages } from "@/lib/navigation";
 
 export default function AccountMenu() {
     const { customer, logOut } = useAuth();
@@ -75,18 +75,27 @@ export default function AccountMenu() {
 
     return (
         <React.Fragment>
-            <Tooltip title="My account">
+            <Tooltip title="My account" describeChild>
                 <IconButton
                     onClick={(event) => setAnchor(event.currentTarget)}
-                    aria-label={`Account menu for ${fullName}`}
                     aria-controls={open ? "account-menu" : undefined}
                     aria-haspopup="true"
                     aria-expanded={open ? "true" : undefined}
                     sx={{ ml: 1, p: 0.5, bgcolor: highlight }}
                 >
-                    <Avatar sx={{ width: 32, height: 32, fontSize: 14, bgcolor: "common.white", color: "primary.main" }}>
+                    <Avatar
+                        sx={(theme) => ({
+                            width: 32,
+                            height: 32,
+                            fontSize: 14,
+                            bgcolor: "common.white",
+                            color: "primary.main",
+                            ...theme.applyStyles("dark", { bgcolor: "primary.main", color: "primary.contrastText" }),
+                        })}
+                    >
                         {initials}
                     </Avatar>
+                    <VisuallyHidden>Account menu for {fullName}</VisuallyHidden>
                 </IconButton>
             </Tooltip>
 

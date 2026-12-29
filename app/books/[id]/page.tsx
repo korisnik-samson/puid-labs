@@ -9,9 +9,11 @@ import MuiLink from "@mui/material/Link";
 import Rating from "@mui/material/Rating";
 import Stack from "@mui/material/Stack";
 import Typography from "@mui/material/Typography";
+import BookCover from "@/components/BookCover";
 import BookTabs from "@/components/BookTabs";
 import Link from "@/components/Link";
 import ReserveButton from "@/components/ReserveButton";
+import ShareDial from "@/components/ShareDial";
 import { getBookById } from "@/data/books";
 import { formatDate, formatPrice } from "@/lib/format";
 
@@ -43,23 +45,9 @@ export default async function BookPage({ params, searchParams }: PageProps<"/boo
 
             <Grid container spacing={4}>
                 <Grid size={{ xs: 12, sm: 4, md: 3 }}>
-                    <Box
-                        aria-hidden
-                        sx={{
-                            aspectRatio: "2 / 3",
-                            borderRadius: 2,
-                            bgcolor: "primary.main",
-                            color: "primary.contrastText",
-                            display: "flex",
-                            alignItems: "center",
-                            justifyContent: "center",
-                            p: 2,
-                            textAlign: "center",
-                        }}
-                    >
-                        <Typography variant="h5" component="span">
-                            {book.title}
-                        </Typography>
+                    <Box sx={{ position: "relative", maxWidth: { xs: 240, sm: "none" }, mx: "auto" }}>
+                        <BookCover book={book} />
+                        <ShareDial title={book.title} author={book.author} />
                     </Box>
                 </Grid>
 

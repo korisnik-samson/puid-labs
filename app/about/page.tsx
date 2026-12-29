@@ -15,8 +15,7 @@ export default function AboutPage() {
 
             <Typography sx={{ mb: 2 }}>
                 Book Nook is a small bookshop app. You can browse and search the catalogue, read reviews
-                from other readers, and (in later labs) reserve books to pick up in the shop and chat
-                with our shop assistant.
+                from other readers, and reserve books to pick up in the shop.
             </Typography>
 
             <Typography sx={{ mb: 2 }}>

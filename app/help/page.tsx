@@ -29,7 +29,7 @@ const topics: { heading: string; questions: Question[] }[] = [
                     <>
                         Open the book in the <Link href="/">catalogue</Link> and press <b>Reserve</b>. You need an
                         account for this; if you aren&apos;t logged in, the shop asks you to log in first and then
-                        brings you back to the book. You can also ask Ollie, the owl at the bottom right.
+                        brings you back to the book.
                     </>
                 ),
             },
